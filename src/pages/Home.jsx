@@ -134,7 +134,7 @@ export default function Home() {
           {CLIPS.filter((c) => c.poster).slice(0, 3).map((c) => <img key={c.poster} src={c.poster} alt="" loading="lazy" />)}
         </span>
         <span className="teaser-text">
-          <span className="eyebrow">Off the clock · Ruto VFX</span>
+          <span className="eyebrow">Off the clock · rutovfx</span>
           <b>I also edit anime in After Effects and Blender.</b>
           <span>{CLIPS.length} edits, played on a phone in a 3D ring <Icon name="arrow-right" /></span>
         </span>

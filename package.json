@@ -7,9 +7,12 @@
     "dev": "node scripts/feed.mjs && vite",
     "build": "node scripts/feed.mjs && vite build",
     "preview": "vite preview",
-    "sync": "node scripts/sync-github.mjs"
+    "sync": "node scripts/sync-github.mjs",
+    "story": "node scripts/story.mjs",
+    "test": "node --test scripts/check.mjs"
   },
   "dependencies": {
+    "@tabler/icons-webfont": "^3.19.0",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },

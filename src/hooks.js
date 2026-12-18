@@ -4,7 +4,7 @@ import { reduceMotion } from "./lib.js";
 /* The part of the address after # decides the page (#home, #story, #project-slug…).
    Hash links work on GitHub Pages without any server setup. */
 export function useHash() {
-  const read = () => decodeURIComponent(window.location.hash.slice(1)) || "home";
+  const read = () => window.location.hash.slice(1) || "home";
   const [hash, setHash] = useState(read);
   useEffect(() => {
     const onChange = () => setHash(read());

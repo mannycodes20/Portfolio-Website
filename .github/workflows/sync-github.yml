@@ -1,5 +1,5 @@
-# Every night: pull fresh repo stats (stars, languages, last push) into src/github.json.
-# If anything changed it commits, and the push makes Vercel redeploy the site.
+# Every night: refresh the public contribution calendar and repo stats into src/github.json.
+# If anything changed it commits, and the Pages workflow rebuilds after this run.
 name: Nightly GitHub sync
 
 on:
