@@ -1,0 +1,55 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/dist": true,
+      "**/node_modules": true
+    },
+    "editor.wordWrap": "on",
+    "search.exclude": {
+      "**/dist": true,
+      "**/node_modules": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Preview portfolio",
+        "type": "shell",
+        "command": "npm run dev -- --open",
+        "windows": {
+          "command": "npm.cmd run dev -- --open"
+        },
+        "isBackground": true,
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "Check portfolio",
+        "type": "shell",
+        "command": "npm test && npm run build",
+        "windows": {
+          "command": "npm.cmd test; if ($LASTEXITCODE -eq 0) { npm.cmd run build }",
+          "options": {
+            "shell": {
+              "executable": "powershell.exe",
+              "args": [
+                "-NoProfile",
+                "-Command"
+              ]
+            }
+          }
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

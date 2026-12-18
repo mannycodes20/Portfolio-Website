@@ -9,7 +9,7 @@ export default function Edits({ onClip }) {
   return (
     <>
       <div className="page-head">
-        <p className="eyebrow">Ruto VFX · {PROFILE.handle}</p>
+        <p className="eyebrow">rutovfx · {PROFILE.handle}</p>
         <Heading d={0.1} as="h1">Edits</Heading>
         <p className="story-intro a-rise" style={{ "--d": ".2s" }} data-reveal>
           Anime edits I make in After Effects and Blender, upscaled with my own tool, FookUpscaler. Scroll or swipe on the phone to change edits, or tap a card in the ring.

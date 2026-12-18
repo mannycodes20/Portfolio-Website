@@ -3,6 +3,7 @@
      npm run sync
    Without a token GitHub allows 60 requests an hour, which is plenty for this. */
 import { writeFileSync } from "node:fs";
+import { calendars } from "./calendar.mjs";
 import { PROFILE } from "../src/data.js";
 
 const user = PROFILE.github;
@@ -21,7 +22,7 @@ const list = await get(`https://api.github.com/users/${user}/repos?per_page=100&
 const repos = {};
 const languages = {};
 for (const r of list) {
-  if (r.fork) continue;
+  if (r.fork || r.private || r.visibility !== "public") continue;
   repos[r.name.toLowerCase()] = {
     name: r.name,
     url: r.html_url,
@@ -42,6 +43,7 @@ const data = {
   since: profile.created_at?.slice(0, 4) || "",
   stars: Object.values(repos).reduce((n, r) => n + r.stars, 0),
   languages: Object.entries(languages).sort((a, b) => b[1] - a[1]),
+  contributions: await calendars(user, profile.created_at.slice(0, 4)),
   repos,
 };
 

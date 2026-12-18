@@ -74,7 +74,7 @@ const ALL_EDITS = SOURCE.map((e, i) => {
     views: "",
     video: "",
     ...e,
-    title: e.title || "Ruto VFX edit",
+    title: e.title || "rutovfx edit",
     platform: e.platform || (link?.kind.startsWith("tiktok") ? "TikTok" : link?.kind.startsWith("youtube") ? "YouTube" : ""),
     colors: e.colors || PLACEHOLDER_COLORS[i % PLACEHOLDER_COLORS.length],
     poster: e.poster || link?.thumb || "",
@@ -85,12 +85,12 @@ const ALL_EDITS = SOURCE.map((e, i) => {
 });
 export { ALL_EDITS as EDITS_FULL };
 
-// The phone's play queue (up to 12 edits). The ring of cards shows the same queue.
-export const CLIPS = ALL_EDITS.length ? ALL_EDITS.slice(0, 12) : PLACEHOLDER_CLIPS;
+// The phone's play queue. The ring of cards shows the same queue.
+export const CLIPS = ALL_EDITS.length ? ALL_EDITS : PLACEHOLDER_CLIPS;
 
 /* Live-ish repo stats for a project (stars, language, last push), from src/github.json,
    which the nightly GitHub Action refreshes. */
-import GH from "./github.json";
+import GH from "./github.json" with { type: "json" };
 export function repoStats(project) {
   const url = project.links?.github;
   if (!url) return null;

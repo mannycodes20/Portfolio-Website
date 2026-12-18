@@ -1,0 +1,436 @@
+/* 3D ring of cards around the phone */
+.stage {
+  position: relative;
+  height: 540px;
+  margin: 30px 0 50px;
+  perspective: 1400px;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+/* the ring is level and centred on the phone screen */
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 173px;
+  transform-style: preserve-3d;
+}
+/* landscape cards, one per clip in the phone's queue */
+.ring-card {
+  position: absolute;
+  width: var(--card-width, 250px);
+  aspect-ratio: 16 / 9;
+  left: calc(var(--card-width, 250px) * -0.5);
+  top: calc(75px - var(--card-width, 250px) * 0.28125);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  font: inherit;
+  color: #fff;
+}
+/* the next edit in the queue gets a thin blue outline */
+.ring-card.next {
+  box-shadow:
+    0 0 0 1.5px var(--accent-soft),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+/* title fades in at the bottom on hover */
+.rc-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 12px 10px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.ring-card:hover .rc-title {
+  opacity: 1;
+}
+
+/* Phone: CSS-only, styled after a thin flagship phone */
+.phone-wrap {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 240px;
+  height: 496px;
+  margin-left: -120px;
+  z-index: 5;
+  perspective: 1000px;
+}
+.phone {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.3, 1.3, 0.5, 1);
+  animation: bob 4s ease-in-out infinite;
+}
+.phone.flipped {
+  transform: rotateY(180deg);
+}
+@keyframes bob {
+  50% {
+    translate: 0 -8px;
+  }
+}
+.phone-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 44px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.phone-front {
+  background: #2b2c30;
+  padding: 4px;
+  box-shadow:
+    inset 0 0 0 1px #55575d,
+    0 40px 80px rgba(0, 0, 0, 0.6);
+}
+.phone-bezel {
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  background: #000;
+  padding: 6px;
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #111;
+  touch-action: pan-x;
+  cursor: grab;
+}
+/* your own mp4: shown whole on black (portrait fills the screen, landscape sits in the middle) */
+.phone-screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.4s;
+}
+/* placeholder: a 16:9 block in the middle, like a landscape edit */
+.screen-fallback {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  aspect-ratio: 16 / 9;
+  transform: translateY(-58%);
+  overflow: hidden;
+  background-size: 200% 200%;
+  animation: pan 6s ease-in-out infinite alternate;
+}
+.screen-fallback::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(100deg, transparent 0 18px, rgba(255, 255, 255, 0.08) 18px 20px);
+  animation: lines 0.6s linear infinite;
+}
+@keyframes lines {
+  to {
+    transform: translateX(-38px);
+  }
+}
+/* ---- app-style screen interface ---- */
+.screen-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  color: #fff;
+  font-size: 11px;
+}
+.screen-ui a,
+.screen-ui button {
+  pointer-events: auto;
+  color: inherit;
+  text-decoration: none;
+}
+.screen-ui button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 22px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.status-icons {
+  display: flex;
+  gap: 3px;
+  font-size: 11px;
+}
+.island {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 66px;
+  height: 19px;
+  margin-left: -33px;
+  border-radius: 12px;
+  background: #000;
+}
+.screen-tabs {
+  position: absolute;
+  top: 40px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.screen-tabs .tabs {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+}
+.screen-tabs .tabs b {
+  color: var(--accent-soft);
+  font-weight: 500;
+}
+.screen-tabs .tabs a {
+  opacity: 0.7;
+}
+.screen-rail {
+  position: absolute;
+  right: 8px;
+  bottom: 136px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.screen-rail > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 17px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.screen-rail span {
+  font-family: var(--font-mono, monospace);
+  font-size: 7px;
+  text-transform: lowercase;
+  opacity: 0.85;
+}
+.screen-rail [aria-pressed="true"] {
+  color: var(--accent-soft);
+}
+.screen-caption {
+  position: absolute;
+  left: 0;
+  right: 40px;
+  bottom: 58px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 30px 14px 8px;
+  line-height: 1.35;
+}
+.screen-caption b {
+  font-weight: 500;
+  font-size: 11px;
+}
+.screen-caption .cap-meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.screen-caption .cap-title {
+  font-size: 10px;
+  opacity: 0.9;
+}
+.screen-caption .watch {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 9px;
+  opacity: 0.8;
+}
+.screen-progress {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 54px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.screen-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #fff;
+}
+.screen-nav {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 14px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 999px;
+  background: rgba(28, 29, 33, 0.92);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  font-size: 15px;
+}
+.screen-nav > * {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 24px;
+  border-radius: 999px;
+  opacity: 0.85;
+}
+.screen-nav .on {
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 1;
+}
+.screen-nav .mini-logo {
+  font-family: Sacramento, cursive;
+  font-size: 19px;
+  color: var(--accent-soft);
+  opacity: 1;
+  line-height: 1;
+}
+.home-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 74px;
+  height: 4px;
+  margin-left: -37px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+}
+/* tall TikTok/Shorts player: fits between the status bar and the bottom bar */
+/* (an iframe won't stretch between top and bottom, so its height is set explicitly) */
+.phone-screen .phone-embed.tall {
+  top: 34px;
+  bottom: auto;
+  height: calc(100% - 88px);
+}
+.side-btn {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: #55575d;
+}
+.phone-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #55575d, #2b2c30 40%);
+  box-shadow:
+    inset 0 0 0 1px #55575d,
+    0 40px 80px rgba(0, 0, 0, 0.6);
+}
+.plateau {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  right: 12px;
+  height: 62px;
+  border-radius: 32px;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+.lens {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #3a4a6a 0 18%, #0b0d14 22% 60%, #25272c 62%);
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+.flash {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e8e2c8;
+  opacity: 0.8;
+}
+.mic {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+}
+.phone-controls {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translate(-50%, 100%);
+  display: flex;
+  gap: 6px;
+}
+/* TikTok / YouTube player inside the phone screen */
+.phone-embed {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+/* normal YouTube video: a 16:9 strip in the middle of the screen */
+.phone-embed.wide {
+  inset: auto 0;
+  top: 50%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  transform: translateY(-58%);
+}
+.phone-flip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 0.5px solid var(--line);
+  background: rgba(20, 20, 22, 0.8);
+}
+.phone-flip:hover {
+  color: var(--ink);
+}
