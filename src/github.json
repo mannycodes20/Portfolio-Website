@@ -1,6 +1,6 @@
 {
   "user": "mannycodes20",
-  "synced": "2026-12-28",
+  "synced": "2026-12-29",
   "publicRepos": 16,
   "followers": 5,
   "since": "2024",
@@ -15,11 +15,11 @@
       2
     ],
     [
-      "Python",
+      "JavaScript",
       1
     ],
     [
-      "JavaScript",
+      "Python",
       1
     ],
     [
@@ -30,7 +30,7 @@
   "contributions": {
     "recent": {
       "start": "2025-12-28",
-      "end": "2026-12-28",
+      "end": "2026-12-29",
       "total": 327,
       "mix": [
         71,
@@ -880,6 +880,15 @@
     }
   },
   "repos": {
+    "portfolio-website": {
+      "name": "Portfolio-Website",
+      "url": "https://github.com/mannycodes20/Portfolio-Website",
+      "description": "My personal portfolio site, built with [HTML/CSS/JS / React / Next.js], featuring my projects, background, and ways to get in touch.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "pushed": "2026-12-28T10:33:25Z"
+    },
     "mannycodes20": {
       "name": "mannycodes20",
       "url": "https://github.com/mannycodes20/mannycodes20",
@@ -888,15 +897,6 @@
       "stars": 2,
       "forks": 0,
       "pushed": "2026-12-27T13:25:01Z"
-    },
-    "portfolio-website": {
-      "name": "Portfolio-Website",
-      "url": "https://github.com/mannycodes20/Portfolio-Website",
-      "description": "My personal portfolio site, built with [HTML/CSS/JS / React / Next.js], featuring my projects, background, and ways to get in touch.",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "pushed": "2026-12-27T09:37:01Z"
     },
     "louis-core": {
       "name": "Louis-core",
